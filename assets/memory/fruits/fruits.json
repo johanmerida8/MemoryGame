@@ -1,0 +1,26 @@
+[
+  {
+    "text": "Apple",
+    "url": "assets/memory/fruits/apple.png"
+  },
+  {
+    "text": "Banana",
+    "url": "assets/memory/fruits/banana.png"
+  },
+  {
+    "text": "Grapes",
+    "url": "assets/memory/fruits/grape.png"
+  },
+  {
+    "text": "Orange",
+    "url": "assets/memory/fruits/orange.png"
+  },
+  {
+    "text": "Pear",
+    "url": "assets/memory/fruits/pear.png"
+  },
+  {
+    "text": "Strawberry",
+    "url": "assets/memory/fruits/strawberry.png"
+  }
+]

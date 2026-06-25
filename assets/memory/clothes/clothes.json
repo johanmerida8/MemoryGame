@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Hat",
+    "url": "assets/memory/clothes/hat.png"
+  },
+  {
+    "text": "Jacket",
+    "url": "assets/memory/clothes/jacket.png"
+  },
+  {
+    "text": "Jumper",
+    "url": "assets/memory/clothes/jumper.png"
+  },
+  {
+    "text": "Shirt",
+    "url": "assets/memory/clothes/shirt.png"
+  },
+  {
+    "text": "Shoes",
+    "url": "assets/memory/clothes/shoes.png"
+  },
+  {
+    "text": "Socks",
+    "url": "assets/memory/clothes/sock.png"
+  },
+  {
+    "text": "Trouser",
+    "url": "assets/memory/clothes/trouser.png"
+  }
+]

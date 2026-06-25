@@ -1,0 +1,34 @@
+[
+  {
+    "text": "Bird",
+    "url": "assets/memory/animals/bird.png"
+  },
+  {
+    "text": "Dog",
+    "url": "assets/memory/animals/dog.png"
+  },
+  {
+    "text": "Cat",
+    "url": "assets/memory/animals/cat.png"
+  },
+  {
+    "text": "Cow",
+    "url": "assets/memory/animals/cow.png"
+  },
+  {
+    "text": "Fish",
+    "url": "assets/memory/animals/fish.png"
+  },
+  {
+    "text": "Horse",
+    "url": "assets/memory/animals/horse.png"
+  },
+  {
+    "text": "Pig",
+    "url": "assets/memory/animals/pig.png"
+  },
+  {
+    "text": "Sheep",
+    "url": "assets/memory/animals/sheep.png"
+  }
+]

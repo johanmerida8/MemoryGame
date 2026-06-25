@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Backpack",
+    "url": "assets/memory/classroom_objects/backpack.png"
+  },
+  {
+    "text": "Book",
+    "url": "assets/memory/classroom_objects/book.png"
+  },
+  {
+    "text": "Chair",
+    "url": "assets/memory/classroom_objects/chair.png"
+  },
+  {
+    "text": "Pen",
+    "url": "assets/memory/classroom_objects/pen.png"
+  },
+  {
+    "text": "Pencil",
+    "url": "assets/memory/classroom_objects/pencil.png"
+  },
+  {
+    "text": "Ruler",
+    "url": "assets/memory/classroom_objects/ruler.png"
+  },
+  {
+    "text": "Table",
+    "url": "assets/memory/classroom_objects/table.png"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "text": "Dolphin",
+    "url": "assets/memory/sea_animals/dolphin.png"
+  },
+  {
+    "text": "Octopus",
+    "url": "assets/memory/sea_animals/octopus.png"
+  },
+  {
+    "text": "Shark",
+    "url": "assets/memory/sea_animals/shark.png"
+  },
+  {
+    "text": "Turtle",
+    "url": "assets/memory/sea_animals/turtle.png"
+  },
+  {
+    "text": "Whale",
+    "url": "assets/memory/sea_animals/whale.png"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Ear",
+    "url": "assets/memory/body_parts/ear.png"
+  },
+  {
+    "text": "Eye",
+    "url": "assets/memory/body_parts/eye.png"
+  },
+  {
+    "text": "Foot",
+    "url": "assets/memory/body_parts/foot.png"
+  },
+  {
+    "text": "Hand",
+    "url": "assets/memory/body_parts/hand.png"
+  },
+  {
+    "text": "Head",
+    "url": "assets/memory/body_parts/head.png"
+  },
+  {
+    "text": "Mouth",
+    "url": "assets/memory/body_parts/mouth.png"
+  },
+  {
+    "text": "Nose",
+    "url": "assets/memory/body_parts/nose.png"
+  }
+]

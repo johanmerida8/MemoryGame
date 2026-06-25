@@ -1,0 +1,26 @@
+[
+  {
+    "text": "Elephant",
+    "url": "assets/memory/wild_animals/elephant.png"
+  },
+  {
+    "text": "Giraffe",
+    "url": "assets/memory/wild_animals/giraffe.png"
+  },
+  {
+    "text": "Lion",
+    "url": "assets/memory/wild_animals/lion.png"
+  },
+  {
+    "text": "Monkey",
+    "url": "assets/memory/wild_animals/monkey.png"
+  },
+  {
+    "text": "Tiger",
+    "url": "assets/memory/wild_animals/tiger.png"
+  },
+  {
+    "text": "Zebra",
+    "url": "assets/memory/wild_animals/zebra.png"
+ }
+]

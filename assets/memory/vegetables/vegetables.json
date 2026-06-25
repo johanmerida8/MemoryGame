@@ -1,0 +1,22 @@
+[
+  {
+    "text": "Carrot",
+    "url": "assets/memory/vegetables/carrot.png"
+  },
+  {
+    "text": "Corn",
+    "url": "assets/memory/vegetables/corn.png"
+  },
+  {
+    "text": "Onion",
+    "url": "assets/memory/vegetables/onion.png"
+  },
+  {
+    "text": "Potato",
+    "url": "assets/memory/vegetables/potato.png"
+  },
+  {
+    "text": "Tomato",
+    "url": "assets/memory/vegetables/tomato.png"
+  }
+]
