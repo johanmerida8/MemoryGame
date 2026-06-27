@@ -1,93 +1,55 @@
 // import 'package:cloudinary_flutter/cloudinary_context.dart';
 // import 'package:cloudinary_url_gen/cloudinary.dart';
+// ignore_for_file: avoid_print
+
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:juegos_app/Theme/theme_data.dart';
 import 'package:juegos_app/managers/game_manager.dart';
 import 'package:juegos_app/models/word.dart';
-import 'package:juegos_app/screens/error_screen.dart';
-import 'package:juegos_app/screens/loading_screen.dart';
-import 'package:juegos_app/screens/memory_game.dart';
-
+// import 'package:juegos_app/screens/home_screen.dart';
+import 'package:juegos_app/screens/splash_screen.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter/services.dart';
 
 List<Word> sourceWords = [];
 
-// List of available categories
-final List<String> categories = [
-  'assets/memory/colours/colours.json',
-  'assets/memory/animals/animals.json',
-  'assets/memory/sea_animals/sea-animals.json',
-  'assets/memory/wild_animals/wild-animals.json',
-  'assets/memory/fruits/fruits.json',
-  'assets/memory/vegetables/vegetables.json',
-  'assets/memory/clothes/clothes.json',
-  'assets/memory/body_parts/body-parts.json',
-  'assets/memory/classroom_objects/classroom-objects.json',
-];
-
-int currentCategoryIndex = 0;
+// Global reference to GameManager
+GameManager? _gameManager;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
-  // ignore: deprecated_member_use
-  // CloudinaryContext.cloudinary = Cloudinary.fromCloudName(
-  //   cloudName: "dsgovrpgp"
-  // );
 
-  SystemChrome.setPreferredOrientations([
-    DeviceOrientation.landscapeLeft,
-    DeviceOrientation.landscapeRight,
-  ]);
+  // No global orientation lock here — HomeScreen sets portrait, GameScreen
+  // sets landscape. See screens/game_screen.dart.
 
-  runApp(
-    FutureBuilder(
-      future: populateSourceWords(),
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          print('Error loading images: ${snapshot.error}');
-          return MaterialApp(
-            home: Material(
-              child: ErrorScreen(),
-            ),
-          );
-        }
-        if (snapshot.hasData) {
-          if (sourceWords.isEmpty) {
-            return MaterialApp(
-              home: Material(
-                child: ErrorScreen(),
-              ),
-            );
-          }
-          return const MyApp();
-        } else {
-          return MaterialApp(
-            home: LoadingScreen(),
-          );
-        }
-      },
-    ),
-  );
+  // Initialize GameManager and load data
+  final gameManager = GameManager();
+  _gameManager = gameManager;
+
+  // Load saved per-category progress first
+  await gameManager.loadProgress();
+
+  // Load initial category using GameManager's current category path
+  await populateSourceWords(categoryPath: gameManager.currentCategoryPath);
+
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Games',
-      theme: appTheme,
-      home: Material(
-        child: ChangeNotifierProvider(
-          create: (_) => GameManager(),
-          child: MemoryGame(),
-        ),
+    // Provider wraps MaterialApp (not just `home`) so GameManager survives
+    // navigation between HomeScreen and GameScreen.
+    return ChangeNotifierProvider.value(
+      value: _gameManager!,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Games',
+        theme: appTheme,
+        home: const SplashScreen(),
       ),
     );
   }
@@ -95,25 +57,26 @@ class MyApp extends StatelessWidget {
 
 Future<int> populateSourceWords({String? categoryPath}) async {
   try {
-    print('Loading images from local assets...');
-    
-    // Use provided category or get current from list
-    final String jsonPath = categoryPath ?? categories[currentCategoryIndex % categories.length];
-    
-    // Load JSON file from assets
-    final String jsonString = await rootBundle.loadString(jsonPath);
-    final List<dynamic> jsonData = json.decode(jsonString);
+    String jsonPath = categoryPath ?? _gameManager?.currentCategoryPath ?? '';
 
-    sourceWords.clear(); // Clear existing words
-
-    for (var item in jsonData) {
-      sourceWords.add(Word(
-        text: item['text'],
-        url: item['url'],
-      ));
+    if (jsonPath.isEmpty) {
+      print('No category path available');
+      return _loadFallbackData();
     }
 
-    print('Successfully loaded ${sourceWords.length} images from $jsonPath');
+    final String jsonString = await rootBundle.loadString(jsonPath);
+
+    final List<dynamic> jsonData = json.decode(jsonString);
+
+    sourceWords.clear();
+
+    for (var i = 0; i < jsonData.length; i++) {
+      var item = jsonData[i];
+      final text = item['text'] ?? 'Unknown';
+      final url = item['url'] ?? '';
+      sourceWords.add(Word(text: text, url: url));
+    }
+
     return sourceWords.length;
   } catch (e) {
     print('Error loading images from assets: $e');
@@ -122,15 +85,14 @@ Future<int> populateSourceWords({String? categoryPath}) async {
   }
 }
 
-// Function to load next category
-Future<void> loadNextCategory() async {
-  currentCategoryIndex++;
-  await populateSourceWords();
+Future<void> reloadCurrentCategory() async {
+  if (_gameManager == null) return;
+  await populateSourceWords(categoryPath: _gameManager!.currentCategoryPath);
 }
+
 int _loadFallbackData() {
   sourceWords.clear();
-  
-  // Add fallback words that don't require internet
+
   sourceWords.addAll([
     Word(text: 'apple', url: ''),
     Word(text: 'banana', url: ''),
@@ -139,7 +101,6 @@ int _loadFallbackData() {
     Word(text: 'cherry', url: ''),
     Word(text: 'lemon', url: ''),
   ]);
-  
-  print('Loaded ${sourceWords.length} fallback words');
+
   return sourceWords.length;
 }

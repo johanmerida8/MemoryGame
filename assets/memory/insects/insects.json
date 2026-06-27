@@ -1,0 +1,26 @@
+[
+  {
+    "text": "Ant",
+    "url": "assets/memory/insects/ant.png"
+  },
+  {
+    "text": "Butterfly",
+    "url": "assets/memory/insects/butterfly.png"
+  },
+  {
+    "text": "Caterpillar",
+    "url": "assets/memory/insects/caterpillar.png"
+  },
+  {
+    "text": "Grasshopper",
+    "url": "assets/memory/insects/grasshopper.png"
+  },
+  {
+    "text": "Ladybug",
+    "url": "assets/memory/insects/ladybug.png"
+  },
+  {
+    "text": "Mosquito",
+    "url": "assets/memory/insects/mosquito.png"
+  }
+]

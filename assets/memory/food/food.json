@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Bread",
+    "url": "assets/memory/food/bread.png"
+  },
+  {
+    "text": "Cake",
+    "url": "assets/memory/food/cake.webp"
+  },
+  {
+    "text": "Cheese",
+    "url": "assets/memory/food/cheese.png"
+  },
+  {
+    "text": "Cookie",
+    "url": "assets/memory/food/cookie.webp"
+  },
+  {
+    "text": "Eggs",
+    "url": "assets/memory/food/eggs.webp"
+  },
+  {
+    "text": "Hamburger",
+    "url": "assets/memory/food/hamburger.png"
+  },
+  {
+    "text": "Ice Cream",
+    "url": "assets/memory/food/ice-cream.webp"
+  },
+  {
+    "text": "Pizza",
+    "url": "assets/memory/food/pizza.png"
+  },
+  {
+    "text": "Rice",
+    "url": "assets/memory/food/rice.webp"
+  },
+  {
+    "text": "Soup",
+    "url": "assets/memory/food/soup.png"
+  }
+]

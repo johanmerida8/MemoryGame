@@ -1,11 +1,15 @@
+import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:juegos_app/managers/audio_manager.dart';
 import 'package:juegos_app/managers/tts_manager.dart';
-import 'package:juegos_app/models/word.dart';
+import 'package:juegos_app/models/category_progress.dart';
 import 'package:juegos_app/models/level.dart';
+import 'package:juegos_app/models/word.dart';
 import 'package:juegos_app/service/Progress_Service.dart';
 
 class GameManager extends ChangeNotifier {
+  Function(String)? onWordMatched;
+
   Map<int, Word> tappedWords = {};
   bool canFlip = false,
       reverseFlip = false,
@@ -14,106 +18,181 @@ class GameManager extends ChangeNotifier {
   bool needsSetup = false; // Flag to trigger grid regeneration
   List<int> answeredWords = [];
 
-  // Level progression
+  bool isInitialized = false;
+
+  // Per-category progress, keyed by categoryData index.
+  Map<int, CategoryProgress> categoryProgress = {};
+
   int currentLevelIndex = 0;
   int currentCategoryIndex = 0;
-  bool masteryUnlocked = false; // Track if mastery level is unlocked
-  bool isInitialized = false; // Track if progress has been loaded
+  bool masteryUnlocked = false;
+  bool everMastered = false; // permanent badge for the current category
 
-  final List<Level> levels = [
-    Level(
-      columns: 3,
-      rows: 2,
-      difficulty: 'Beginner',
-      flipAnimationDuration: 1200, // Slower for beginners
-      previewDuration: 5, // 5 seconds to memorize 3 pairs
-    ),
-    Level(
-      columns: 4,
-      rows: 2,
-      difficulty: 'Intermediate',
-      flipAnimationDuration: 1000, // Slightly faster
-      previewDuration: 5, // 5 seconds to memorize 4 pairs
-    ),
-    Level(
-      columns: 5,
-      rows: 2,
-      difficulty: 'Advanced',
-      flipAnimationDuration: 900, // Faster
-      previewDuration: 6, // 6 seconds for 5 pairs
-    ),
-    Level(
-      columns: 6,
-      rows: 2,
-      difficulty: 'Mastery',
-      flipAnimationDuration: 800, // Fastest
-      previewDuration: 7, // 7 seconds for 6 pairs - challenging but fair
-    ),
+  // Timer state — every level has a fixed, fair timer now (see models/level.dart).
+  Timer? _countdownTimer;
+  int remainingSeconds = 0;
+  bool timeIsUp = false;
+  bool isPaused = false;
+
+  // Category data with both path and display name
+  final List<Map<String, String>> categoryData = [
+    {'path': 'assets/memory/animals/animals.json', 'name': 'Animals'},
+    {'path': 'assets/memory/birds/birds.json', 'name': 'Birds'},
+    {'path': 'assets/memory/farm_animals/farm_animals.json', 'name': 'Farm Animals'},
+    {'path': 'assets/memory/wild_animals/wild_animals.json', 'name': 'Wild Animals'},
+    {'path': 'assets/memory/sea_animals/sea_animals.json', 'name': 'Sea Animals'},
+    {'path': 'assets/memory/insects/insects.json', 'name': 'Insects'},
+    {'path': 'assets/memory/fruits/fruits.json', 'name': 'Fruits'},
+    {'path': 'assets/memory/vegetables/vegetables.json', 'name': 'Vegetables'},
+    {'path': 'assets/memory/food/food.json', 'name': 'Food'},
+    {'path': 'assets/memory/drinks/drinks.json', 'name': 'Drinks'},
+    {'path': 'assets/memory/colours/colours.json', 'name': 'Colours'},
+    {'path': 'assets/memory/shapes/shapes.json', 'name': 'Shapes'},
+    {'path': 'assets/memory/body_parts/body_parts.json', 'name': 'Body Parts'},
+    {'path': 'assets/memory/clothes/clothes.json', 'name': 'Clothes'},
+    {'path': 'assets/memory/classroom_objects/classroom_objects.json', 'name': 'Classroom Objects'},
+    {'path': 'assets/memory/household_objects/household_objects.json', 'name': 'Household Objects'},
+    {'path': 'assets/memory/kitchen_objects/kitchen_objects.json', 'name': 'Kitchen Objects'},
+    {'path': 'assets/memory/transportation/transportation.json', 'name': 'Transportation'},
+    {'path': 'assets/memory/weather/weather.json', 'name': 'Weather'},
+    {'path': 'assets/memory/nature/nature.json', 'name': 'Nature'},
+    {'path': 'assets/memory/space/space.json', 'name': 'Space'},
+    {'path': 'assets/memory/musical_instruments/musical_instruments.json', 'name': 'Musical Instruments'},
+    {'path': 'assets/memory/sports/sports.json', 'name': 'Sports'},
+    {'path': 'assets/memory/professions/professions.json', 'name': 'Professions'},
   ];
 
-  final List<String> categories = [
-    'Colours',
-    'Animals',
-    'Sea Animals',
-    'Wild Animals',
-    'Fruits',
-    'Vegetables',
-    'Clothes',
-    'Body Parts',
-    'Classroom Objects',
-  ];
-
+  List<Level> get levels => buildLevels();
   Level get currentLevel => levels[currentLevelIndex];
-  String get currentCategory => categories[currentCategoryIndex];
+
+  String get currentCategoryPath => categoryData[currentCategoryIndex]['path']!;
+  String get currentCategoryName => categoryData[currentCategoryIndex]['name']!;
+  String get currentCategory => categoryData[currentCategoryIndex]['name']!;
+
   bool get isLastLevel => currentLevelIndex == levels.length - 1;
-  bool get isLastCategory => currentCategoryIndex == categories.length - 1;
-  bool get isLastRequiredLevel =>
-      currentLevelIndex == levels.length - 2; // Advanced is last required
+  bool get isLastRequiredLevel => currentLevelIndex == levels.length - 2;
   bool get isMasteryLevel => currentLevelIndex == levels.length - 1;
- 
+
   final TtsManager ttsManager = TtsManager();
 
-  // Load saved progress
+  // Load saved progress (per-category only — no age group anymore).
   Future<void> loadProgress() async {
-    if (isInitialized) return; // Prevent loading multiple times
+    if (isInitialized) return;
 
-    // initialize TTS
     await ttsManager.initialize();
-    
-    final progress = await ProgressService.loadProgress();
-    currentLevelIndex = progress['levelIndex'] as int;
-    currentCategoryIndex = progress['categoryIndex'] as int;
-    masteryUnlocked = progress['masteryUnlocked'] as bool;
+
+    categoryProgress = await ProgressService.loadCategoryProgress();
+
     isInitialized = true;
-    
-    print('Progress loaded: Level $currentLevelIndex, Category $currentCategoryIndex, Mastery: $masteryUnlocked');
     notifyListeners();
   }
 
-  // Save current progress
-  Future<void> saveProgress() async {
-    await ProgressService.saveProgress(
+  Future<void> _persistCurrentCategoryProgress() async {
+    categoryProgress[currentCategoryIndex] = CategoryProgress(
       levelIndex: currentLevelIndex,
-      categoryIndex: currentCategoryIndex,
       masteryUnlocked: masteryUnlocked,
+      everMastered: everMastered,
     );
-    print('Progress saved: Level $currentLevelIndex, Category $currentCategoryIndex');
+    await ProgressService.saveCategoryProgress(categoryProgress);
   }
+
+  /// Called from HomeScreen when a category card is tapped. Resumes saved
+  /// progress for that category, or starts at Beginner if it's the first
+  /// visit.
+  void startCategory(int categoryIndex) {
+    currentCategoryIndex = categoryIndex;
+    final saved = categoryProgress[categoryIndex] ?? const CategoryProgress();
+
+    // Resumes exactly where you left off, same as every other level —
+    // including Mastery. Use the explicit "Start Over" button if you
+    // want to deliberately reset a category back to Beginner.
+    currentLevelIndex = saved.levelIndex;
+    masteryUnlocked = saved.masteryUnlocked;
+    everMastered = saved.everMastered;
+    resetRound();
+  }
+
+  // ---------------- Timer ----------------
+
+  void _handleTick(Timer timer) {
+    if (remainingSeconds <= 1) {
+      remainingSeconds = 0;
+      timer.cancel();
+      _onTimeUp();
+    } else {
+      remainingSeconds--;
+    }
+    notifyListeners();
+  }
+
+  /// Called on a fresh round (new level, retry) — resets the clock to the
+  /// level's starting time and starts ticking.
+  void _startTimerIfNeeded() {
+    _countdownTimer?.cancel();
+    timeIsUp = false;
+    isPaused = false;
+
+    if (!currentLevel.hasTimer) {
+      remainingSeconds = 0;
+      return;
+    }
+
+    remainingSeconds = currentLevel.startingSeconds;
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), _handleTick);
+  }
+
+  /// Call when a match is confirmed, on timed levels only.
+  void addTimeBonus() {
+    if (!currentLevel.hasTimer || timeIsUp || isPaused) return;
+    remainingSeconds += currentLevel.bonusPerMatch;
+    notifyListeners();
+  }
+
+  void _onTimeUp() {
+    timeIsUp = true;
+    ignoreTaps = true;
+    notifyListeners();
+  }
+
+  void stopTimer() {
+    _countdownTimer?.cancel();
+  }
+
+  /// Freezes the countdown without losing the remaining time — used the
+  /// moment the pause menu opens, so the clock never drains while the
+  /// player is deciding what to do.
+  void pauseTimer() {
+    if (!currentLevel.hasTimer || timeIsUp || isPaused) return;
+    _countdownTimer?.cancel();
+    isPaused = true;
+    notifyListeners();
+  }
+
+  /// Continues the countdown from wherever it was paused.
+  void resumeTimer() {
+    if (!isPaused) return;
+    isPaused = false;
+    if (currentLevel.hasTimer && !timeIsUp) {
+      _countdownTimer = Timer.periodic(const Duration(seconds: 1), _handleTick);
+    }
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _countdownTimer?.cancel();
+    super.dispose();
+  }
+
+  // ---------------- Existing matching logic (unchanged) ----------------
 
   tileTapped({required int index, required Word word}) {
     if (tappedWords.length < 2) {
       tappedWords.addEntries([MapEntry(index, word)]);
-      print(
-        'Tapped card at index $index: text="${word.text}", url="${word.url}"',
-      );
       canFlip = true;
 
-      // Only ignore taps after we have 2 cards
       if (tappedWords.length == 2) {
         ignoreTaps = true;
-        print('Two cards tapped - comparing:');
-        print('  Card 1: "${tappedWords.entries.elementAt(0).value.text}"');
-        print('  Card 2: "${tappedWords.entries.elementAt(1).value.text}"');
       }
     } else {
       canFlip = false;
@@ -126,102 +205,72 @@ class GameManager extends ChangeNotifier {
   int _reverseCompletedCount = 0;
 
   onAnimationCompleted({required bool isForward}) async {
-    // Track how many cards have completed their animation
     if (isForward) {
       _animationCompletedCount++;
-      print(
-        'Forward count: $_animationCompletedCount, tapped: ${tappedWords.length}',
-      );
     } else {
       _reverseCompletedCount++;
-      print('Reverse count: $_reverseCompletedCount');
     }
 
-    // Only process when both cards have finished flipping forward
     if (tappedWords.length == 2 && _animationCompletedCount == 2) {
-      _animationCompletedCount = 0; // Reset counter
+      _animationCompletedCount = 0;
 
       if (tappedWords.entries.elementAt(0).value.text ==
           tappedWords.entries.elementAt(1).value.text) {
-        // Match found!
         answeredWords.addAll(tappedWords.keys);
 
-        // speak the matched word text from JSON
         final matchedText = tappedWords.entries.elementAt(0).value.text;
-        await ttsManager.speak(matchedText); // speaks the word
+        await ttsManager.speak(matchedText);
 
-        AudioManager.playAudio(
-          'Correct',
-        ); // Play without await to avoid blocking
+        onWordMatched?.call(matchedText);
+        addTimeBonus();
+
+        AudioManager.playAudio('Correct');
 
         tappedWords.clear();
-        canFlip = false; // Reset canFlip after match
+        canFlip = false;
         ignoreTaps = false;
       } else {
-        // No match
-        AudioManager.playAudio(
-          'Incorrect',
-        ); // Play without await to avoid blocking
+        AudioManager.playAudio('Incorrect');
         reverseFlip = true;
       }
 
-      // Defer notifyListeners to avoid calling it during build phase
       Future.microtask(() => notifyListeners());
     } else if (!isForward && _reverseCompletedCount == 2) {
-      // Handle reverse animation (flipping back when no match) - wait for both cards
-      _reverseCompletedCount = 0; // Reset counter
+      _reverseCompletedCount = 0;
       reverseFlip = false;
       tappedWords.clear();
       ignoreTaps = false;
-      _animationCompletedCount = 0; // Reset forward counter too
+      _animationCompletedCount = 0;
 
-      // Defer notifyListeners to avoid calling it during build phase
       Future.microtask(() => notifyListeners());
     }
   }
 
+  /// Advances to the next level within the current category. Does nothing
+  /// once you're on Mastery — that's the end of the line for this category.
   Future<void> nextLevel() async {
-    // Skip mastery level if not unlocked
-    if (!isLastLevel &&
-        !(currentLevelIndex == levels.length - 2 && !masteryUnlocked)) {
+    if (!isLastLevel) {
       currentLevelIndex++;
       resetRound();
-      await saveProgress();
-    } else if (!isLastCategory && (isLastLevel || isLastRequiredLevel)) {
-      // Move to next category and reset to first level
-      currentCategoryIndex++;
-      currentLevelIndex = 0;
-      // Reset mastery unlock for new category
-      masteryUnlocked = false;
-      resetRound();
-      await saveProgress();
-    } else if (isLastRequiredLevel && !masteryUnlocked) {
-      // Completed Advanced, move to next category
-      if (!isLastCategory) {
-        currentCategoryIndex++;
-        currentLevelIndex = 0;
-        masteryUnlocked = false;
-        resetRound();
-        await saveProgress();
-      }
+      await _persistCurrentCategoryProgress();
     }
   }
 
   Future<void> unlockMastery() async {
     masteryUnlocked = true;
-    await saveProgress();
+    await _persistCurrentCategoryProgress();
     notifyListeners();
   }
 
-  void startMasteryLevel() {
+  Future<void> startMasteryLevel() async {
     currentLevelIndex = levels.length - 1;
     resetRound();
+    await _persistCurrentCategoryProgress();
   }
 
   void resetAnimationCounters() {
     _animationCompletedCount = 0;
     _reverseCompletedCount = 0;
-    print('Animation counters reset');
   }
 
   void resetRound() {
@@ -231,26 +280,41 @@ class GameManager extends ChangeNotifier {
     reverseFlip = false;
     ignoreTaps = false;
     roundCompleted = false;
-    needsSetup = true; // Signal that grid needs to be regenerated
+    needsSetup = true;
     _animationCompletedCount = 0;
     _reverseCompletedCount = 0;
+    _startTimerIfNeeded();
     notifyListeners();
   }
 
-  Future<void> resetGame() async {
-    currentLevelIndex = 0;
-    currentCategoryIndex = 0;
-    masteryUnlocked = false;
+  void retryLevel() {
     resetRound();
-    await saveProgress();
+  }
+
+  /// Deliberately resets the current category all the way back to
+  /// Beginner — clears the "Mastery unlocked" badge too, since the player
+  /// explicitly asked to redo the whole category from scratch. Wired to
+  /// the "Start Over" button in ReplayPopup.
+  Future<void> restartCategory() async {
+    currentLevelIndex = 0;
+    masteryUnlocked = false;
+    everMastered = false;
+    resetRound();
+    await _persistCurrentCategoryProgress();
   }
 
   void checkLevelCompletion(int totalCards) async {
-    // Check if all pairs are matched based on actual card count
     if (answeredWords.length == totalCards) {
+      stopTimer();
       await AudioManager.playAudio('Round');
-      print('Level completed!');
+
+      await Future.delayed(const Duration(milliseconds: 1500));
+
       roundCompleted = true;
+      if (isMasteryLevel) {
+        everMastered = true; // earned once, kept forever for the home badge
+      }
+      await _persistCurrentCategoryProgress();
       Future.microtask(() => notifyListeners());
     }
   }

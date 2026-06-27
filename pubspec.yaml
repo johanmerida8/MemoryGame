@@ -46,6 +46,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.14.4
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -57,6 +58,13 @@ dev_dependencies:
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
+flutter_launcher_icons:
+  android: true
+  image_path: "assets/logo/memory_game_icon.png"
+
+  adaptive_icon_background: "#673AB7"
+  adaptive_icon_foreground: "assets/logo/memory_game_icon.png"
+
 # The following section is specific to Flutter packages.
 flutter:
 
@@ -67,17 +75,33 @@ flutter:
 
   # To add assets to your application, add an assets section, like this:
   assets:
-    - assets/images/
-    - assets/audios/
-    - assets/memory/animals/
-    - assets/memory/colours/
-    - assets/memory/sea_animals/
-    - assets/memory/wild_animals/
-    - assets/memory/fruits/
-    - assets/memory/vegetables/
-    - assets/memory/clothes/
-    - assets/memory/body_parts/
-    - assets/memory/classroom_objects/
+  - assets/logo/
+  - assets/images/
+  - assets/audios/
+  - assets/memory/animals/
+  - assets/memory/birds/
+  - assets/memory/farm_animals/
+  - assets/memory/wild_animals/
+  - assets/memory/sea_animals/
+  - assets/memory/insects/
+  - assets/memory/fruits/
+  - assets/memory/vegetables/
+  - assets/memory/food/
+  - assets/memory/drinks/
+  - assets/memory/colours/
+  - assets/memory/shapes/
+  - assets/memory/body_parts/
+  - assets/memory/clothes/
+  - assets/memory/classroom_objects/
+  - assets/memory/household_objects/
+  - assets/memory/kitchen_objects/
+  - assets/memory/transportation/
+  - assets/memory/weather/
+  - assets/memory/nature/
+  - assets/memory/space/
+  - assets/memory/musical_instruments/
+  - assets/memory/sports/
+  - assets/memory/professions/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

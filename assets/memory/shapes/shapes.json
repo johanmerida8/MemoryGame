@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Circle",
+    "url": "assets/memory/shapes/circle.svg"
+  },
+  {
+    "text": "Square",
+    "url": "assets/memory/shapes/square.svg"
+  },
+  {
+    "text": "Triangle",
+    "url": "assets/memory/shapes/triangle.svg"
+  },
+  {
+    "text": "Rectangle",
+    "url": "assets/memory/shapes/rectangle.svg"
+  },
+  {
+    "text": "Oval",
+    "url": "assets/memory/shapes/oval.svg"
+  },
+  {
+    "text": "Star",
+    "url": "assets/memory/shapes/star.svg"
+  },
+  {
+    "text": "Diamond",
+    "url": "assets/memory/shapes/diamond.svg"
+  },
+  {
+    "text": "Heart",
+    "url": "assets/memory/shapes/heart.svg"
+  },
+  {
+    "text": "Crescent",
+    "url": "assets/memory/shapes/crescent.svg"
+  },
+  {
+    "text": "Pentagon",
+    "url": "assets/memory/shapes/pentagon.svg"
+  },
+  {
+    "text": "Hexagon",
+    "url": "assets/memory/shapes/hexagon.svg"
+  },
+  {
+    "text": "Octagon",
+    "url": "assets/memory/shapes/octagon.svg"
+  },
+  {
+    "text": "Trapezoid",
+    "url": "assets/memory/shapes/trapezoid.svg"
+  },
+  {
+    "text": "Parallelogram",
+    "url": "assets/memory/shapes/parallelogram.svg"
+  },
+  {
+    "text": "Semicircle",
+    "url": "assets/memory/shapes/semicircle.svg"
+  }
+]

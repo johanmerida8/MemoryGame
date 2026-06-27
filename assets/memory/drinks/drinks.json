@@ -1,0 +1,38 @@
+[
+  {
+    "text": "Coffee",
+    "url": "assets/memory/drinks/coffee.webp"
+  },
+  {
+    "text": "Fizzy Drink",
+    "url": "assets/memory/drinks/fizzy-drink.webp"
+  },
+  {
+    "text": "Hot Chocolate",
+    "url": "assets/memory/drinks/hot-chocolate.webp"
+  },
+  {
+    "text": "Lemonade",
+    "url": "assets/memory/drinks/lemonade.png"
+  },
+  {
+    "text": "Milk",
+    "url": "assets/memory/drinks/milk.webp"
+  },
+  {
+    "text": "Orange Juice",
+    "url": "assets/memory/drinks/orange-juice.webp"
+  },
+  {
+    "text": "Smoothie",
+    "url": "assets/memory/drinks/smoothie.webp"
+  },
+  {
+    "text": "Tea",
+    "url": "assets/memory/drinks/tea.png"
+  },
+  {
+    "text": "Water",
+    "url": "assets/memory/drinks/water.webp"
+  }
+]

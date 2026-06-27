@@ -1,0 +1,42 @@
+[
+  {
+    "text": "Bottle",
+    "url": "assets/memory/kitchen_objects/bottle.png"
+  },
+  {
+    "text": "Bowl",
+    "url": "assets/memory/kitchen_objects/bowl.webp"
+  },
+  {
+    "text": "Cup",
+    "url": "assets/memory/kitchen_objects/cup.webp"
+  },
+  {
+    "text": "Fork",
+    "url": "assets/memory/kitchen_objects/fork.webp"
+  },
+  {
+    "text": "Glass",
+    "url": "assets/memory/kitchen_objects/glass.webp"
+  },
+  {
+    "text": "Knife",
+    "url": "assets/memory/kitchen_objects/knife.webp"
+  },
+  {
+    "text": "Pan",
+    "url": "assets/memory/kitchen_objects/pan.png"
+  },
+  {
+    "text": "Plate",
+    "url": "assets/memory/kitchen_objects/plate.webp"
+  },
+  {
+    "text": "Pot",
+    "url": "assets/memory/kitchen_objects/pot.png"
+  },
+  {
+    "text": "Spoon",
+    "url": "assets/memory/kitchen_objects/spoon.webp"
+  }
+]

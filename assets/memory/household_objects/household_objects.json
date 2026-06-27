@@ -1,0 +1,38 @@
+[
+  {
+    "text": "Bed",
+    "url": "assets/memory/household_objects/bed.webp"
+  },
+  {
+    "text": "Chair",
+    "url": "assets/memory/household_objects/chair.webp"
+  },
+  {
+    "text": "Clock",
+    "url": "assets/memory/household_objects/clock.webp"
+  },
+  {
+    "text": "Door",
+    "url": "assets/memory/household_objects/door.webp"
+  },
+  {
+    "text": "Mirror",
+    "url": "assets/memory/household_objects/mirror.webp"
+  },
+  {
+    "text": "Sofa",
+    "url": "assets/memory/household_objects/sofa.webp"
+  },
+  {
+    "text": "Table",
+    "url": "assets/memory/household_objects/table.webp"
+  },
+  {
+    "text": "Television",
+    "url": "assets/memory/household_objects/television.webp"
+  },
+  {
+    "text": "Window",
+    "url": "assets/memory/household_objects/window.webp"
+  }
+]

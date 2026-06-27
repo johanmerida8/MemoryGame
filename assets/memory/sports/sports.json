@@ -1,0 +1,38 @@
+[
+  {
+    "text": "Baseball",
+    "url": "assets/memory/sports/baseball.webp"
+  },
+  {
+    "text": "Basketball",
+    "url": "assets/memory/sports/basketball.webp"
+  },
+  {
+    "text": "Cycling",
+    "url": "assets/memory/sports/cycling.webp"
+  },
+  {
+    "text": "Golf",
+    "url": "assets/memory/sports/golf.png"
+  },
+  {
+    "text": "Gymnastics",
+    "url": "assets/memory/sports/gymnastics.webp"
+  },
+  {
+    "text": "Running",
+    "url": "assets/memory/sports/running.webp"
+  },
+  {
+    "text": "Swimming",
+    "url": "assets/memory/sports/swimming.png"
+  },
+  {
+    "text": "Tennis",
+    "url": "assets/memory/sports/tennis.png"
+  },
+  {
+    "text": "Volleyball",
+    "url": "assets/memory/sports/volleyball.webp"
+  }
+]

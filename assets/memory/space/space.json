@@ -1,0 +1,34 @@
+[
+  {
+    "text": "Astronaut",
+    "url": "assets/memory/space/astronaut.webp"
+  },
+  {
+    "text": "Earth",
+    "url": "assets/memory/space/earth.webp"
+  },
+  {
+    "text": "Jupiter",
+    "url": "assets/memory/space/jupiter.webp"
+  },
+  {
+    "text": "Mars",
+    "url": "assets/memory/space/mars.webp"
+  },
+  {
+    "text": "Moon",
+    "url": "assets/memory/space/moon.webp"
+  },
+  {
+    "text": "Rocket",
+    "url": "assets/memory/space/rocket.webp"
+  },
+  {
+    "text": "Star",
+    "url": "assets/memory/space/star.png"
+  },
+  {
+    "text": "Sun",
+    "url": "assets/memory/space/sun.webp"
+  }
+]

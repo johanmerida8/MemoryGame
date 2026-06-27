@@ -1,0 +1,46 @@
+[
+  {
+    "text": "Artist",
+    "url": "assets/memory/professions/artist.png"
+  },
+  {
+    "text": "Chef",
+    "url": "assets/memory/professions/chef.png"
+  },
+  {
+    "text": "Dentist",
+    "url": "assets/memory/professions/dentist.png"
+  },
+  {
+    "text": "Doctor",
+    "url": "assets/memory/professions/doctor.webp"
+  },
+  {
+    "text": "Engineer",
+    "url": "assets/memory/professions/engineer.png"
+  },
+  {
+    "text": "Farmer",
+    "url": "assets/memory/professions/farmer.webp"
+  },
+  {
+    "text": "Firefighter",
+    "url": "assets/memory/professions/firefighter.webp"
+  },
+  {
+    "text": "Nurse",
+    "url": "assets/memory/professions/nurse.png"
+  },
+  {
+    "text": "Pilot",
+    "url": "assets/memory/professions/pilot.webp"
+  },
+  {
+    "text": "Police",
+    "url": "assets/memory/professions/police.webp"
+  },
+  {
+    "text": "Teacher",
+    "url": "assets/memory/professions/teacher.png"
+  }
+]

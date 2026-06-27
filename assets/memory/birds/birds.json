@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Eagle",
+    "url": "assets/memory/birds/eagle.png"
+  },
+  {
+    "text": "Flamingo",
+    "url": "assets/memory/birds/flamingo.png"
+  },
+  {
+    "text": "Owl",
+    "url": "assets/memory/birds/owl.png"
+  },
+  {
+    "text": "Parrot",
+    "url": "assets/memory/birds/parrot.png"
+  },
+  {
+    "text": "Peacock",
+    "url": "assets/memory/birds/peacock.png"
+  },
+  {
+    "text": "Penguin",
+    "url": "assets/memory/birds/penguin.png"
+  },
+  {
+    "text": "Swan",
+    "url": "assets/memory/birds/swan.png"
+  }
+]

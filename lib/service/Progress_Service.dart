@@ -1,36 +1,37 @@
+import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:juegos_app/models/category_progress.dart';
 
+// NOTE: this replaces the old single-pointer progress format
+// (currentLevel/currentCategory/masteryUnlocked as one global value) with
+// per-category progress, since the home screen needs to show independent
+// progress for every category. Old saved progress from before this change
+// won't be found under the new key, so everyone effectively starts fresh
+// once — acceptable for an app still in development.
 class ProgressService {
-  static const String _currentLevelKey = 'currentLevel';
-  static const String _currentCategoryKey = 'currentCategory';
-  static const String _masteryUnlockedKey = 'masteryUnlocked';
+  static const String _categoryProgressKey = 'categoryProgress';
 
-  static Future<void> saveProgress({
-    required int levelIndex,
-    required int categoryIndex,
-    required bool masteryUnlocked,
-  }) async {
+  static Future<void> saveCategoryProgress(Map<int, CategoryProgress> progress) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_currentLevelKey, levelIndex);
-    await prefs.setInt(_currentCategoryKey, categoryIndex);
-    await prefs.setBool(_masteryUnlockedKey, masteryUnlocked);
+    final Map<String, dynamic> encoded = progress.map(
+      (key, value) => MapEntry(key.toString(), value.toJson()),
+    );
+    await prefs.setString(_categoryProgressKey, json.encode(encoded));
   }
 
-  static Future<Map<String, dynamic>> loadProgress() async {
+  static Future<Map<int, CategoryProgress>> loadCategoryProgress() async {
     final prefs = await SharedPreferences.getInstance();
-    final levelIndex = prefs.getInt(_currentLevelKey) ?? 0;
-    final categoryIndex = prefs.getInt(_currentCategoryKey) ?? 0;
-    final masteryUnlocked = prefs.getBool(_masteryUnlockedKey) ?? false;
+    final raw = prefs.getString(_categoryProgressKey);
+    if (raw == null) return {};
 
-    return {
-      'levelIndex': levelIndex,
-      'categoryIndex': categoryIndex,
-      'masteryUnlocked': masteryUnlocked,
-    };
+    final Map<String, dynamic> decoded = json.decode(raw) as Map<String, dynamic>;
+    return decoded.map(
+      (key, value) => MapEntry(int.parse(key), CategoryProgress.fromJson(value as Map<String, dynamic>)),
+    );
   }
 
   static Future<void> clearProgress() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
+    await prefs.remove(_categoryProgressKey);
   }
 }

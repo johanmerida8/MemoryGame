@@ -1,0 +1,34 @@
+[
+  {
+    "text": "Fog",
+    "url": "assets/memory/weather/fog.png"
+  },
+  {
+    "text": "Rain",
+    "url": "assets/memory/weather/rain.png"
+  },
+  {
+    "text": "Rainbow",
+    "url": "assets/memory/weather/rainbow.png"
+  },
+  {
+    "text": "Snow",
+    "url": "assets/memory/weather/snow.png"
+  },
+  {
+    "text": "Storm",
+    "url": "assets/memory/weather/storm.png"
+  },
+  {
+    "text": "Sun",
+    "url": "assets/memory/weather/sun.png"
+  },
+  {
+    "text": "Tornado",
+    "url": "assets/memory/weather/tornado.png"
+  },
+  {
+    "text": "Wind",
+    "url": "assets/memory/weather/wind.png"
+  }
+]

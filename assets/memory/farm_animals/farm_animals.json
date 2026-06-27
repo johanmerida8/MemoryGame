@@ -1,0 +1,30 @@
+[
+  {
+    "text": "Chicken",
+    "url": "assets/memory/farm_animals/chicken.png"
+  },
+  {
+    "text": "Cow",
+    "url": "assets/memory/farm_animals/cow.webp"
+  },
+  {
+    "text": "Donkey",
+    "url": "assets/memory/farm_animals/donkey.png"
+  },
+  {
+    "text": "Duck",
+    "url": "assets/memory/farm_animals/duck.png"
+  },
+  {
+    "text": "Goat",
+    "url": "assets/memory/farm_animals/goat.png"
+  },
+  {
+    "text": "Rabbit",
+    "url": "assets/memory/farm_animals/rabbit.png"
+  },
+  {
+    "text": "Turkey",
+    "url": "assets/memory/farm_animals/turkey.png"
+  }
+]
